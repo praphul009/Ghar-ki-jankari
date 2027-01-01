@@ -1,90 +1,96 @@
 
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HP Ghar Ki Jankari AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HP Ghar Ki Jankari AI Studio</title>
 <style>
-body{margin:0;font-family:Arial;background:#f3f7f3;color:#222}
-header{background:#176b45;color:white;padding:22px;text-align:center}
-h1{margin:5px;font-size:25px}
-main{padding:15px}
-.card{background:white;padding:16px;margin:12px 0;border-radius:13px;box-shadow:0 2px 8px #ddd}
-button{background:#176b45;color:white;border:0;padding:12px;border-radius:8px;font-size:15px;margin:5px;cursor:pointer}
-select{padding:12px;width:100%;border-radius:8px;border:1px solid #aaa}
-#result{white-space:pre-wrap;line-height:1.7}
-footer{text-align:center;padding:20px;color:#666}
+body{font-family:Arial;background:#eef5ef;margin:0;color:#222}
+header{background:#176b45;color:white;text-align:center;padding:22px}
+.card{background:white;margin:15px;padding:18px;border-radius:15px}
+input,textarea,button{width:100%;box-sizing:border-box;padding:13px;margin:8px 0;border-radius:8px}
+button{background:#176b45;color:white;border:0;font-size:16px}
+textarea{height:110px}
+video{width:100%;background:#222;border-radius:10px}
 </style>
 </head>
 <body>
 <header>
-<h1>🏡 HP Ghar Ki Jankari AI</h1>
-<p>हर दिन नई घरेलू जानकारी</p>
+<h2>🏡 HP Ghar Ki Jankari AI</h2>
+<p>आपका अपना वीडियो स्टूडियो</p>
 </header>
-<main>
+
 <div class="card">
-<h3>📚 जानकारी की कैटेगरी चुनें</h3>
-<select id="category">
-<option>घर की सफाई</option>
-<option>खाना और रेसिपी</option>
-<option>गार्डनिंग</option>
-<option>ब्यूटी और देखभाल</option>
-<option>कपड़े और सिलाई</option>
-<option>पैसे की बचत</option>
-<option>गैस और किचन सुरक्षा</option>
-<option>घर की सजावट</option>
-<option>घरेलू उपाय</option>
-<option>परिवार की जानकारी</option>
-</select>
-<button onclick="generate()">नया वीडियो आइडिया बनाओ</button>
+<h3>🎬 वीडियो टॉपिक</h3>
+<input id="topic" placeholder="जैसे घर की सफाई के तरीके">
+<button onclick="makeScript()">स्क्रिप्ट तैयार करें</button>
 </div>
+
 <div class="card">
-<h3>🎬 आज का वीडियो आइडिया</h3>
-<div id="result">यहाँ आपका वीडियो आइडिया दिखाई देगा।</div>
-<button onclick="copyText()">📋 कॉपी करें</button>
+<h3>📝 वीडियो स्क्रिप्ट</h3>
+<textarea id="script" placeholder="यहाँ स्क्रिप्ट आएगी"></textarea>
+<button onclick="speak()">🎤 हिंदी आवाज सुनें</button>
 </div>
+
 <div class="card">
-<h3>📅 पोस्टिंग प्लान</h3>
-<p>रोज एक वीडियो पोस्ट करें।</p>
-<input type="time" id="postTime" value="18:00">
-<p>आपका पसंदीदा पोस्टिंग समय चुनें।</p>
+<h3>🎞️ फोटो या वीडियो चुनें</h3>
+<input type="file" id="media" accept="image/*,video/*" multiple>
+<p>अपने मोबाइल से फोटो या वीडियो क्लिप चुनें।</p>
 </div>
+
 <div class="card">
-<h3>▶️ YouTube चैनल</h3>
-<a href="https://studio.youtube.com/" target="_blank">
-<button>YouTube Studio खोलें</button>
-</a>
+<h3>🔊 अपनी आवाज की ऑडियो फाइल</h3>
+<input type="file" id="audio" accept="audio/*">
+<p>हिंदी पुरुष आवाज की रिकॉर्डिंग या AI ऑडियो चुनें।</p>
 </div>
-</main>
-<footer>Made with ❤️ HP with praphul</footer>
+
+<div class="card">
+<h3>📱 वीडियो प्रीव्यू</h3>
+<video id="preview" controls playsinline></video>
+<button onclick="previewVideo()">वीडियो देखें</button>
+</div>
+
+<div class="card">
+<h3>💾 वीडियो सेव करें</h3>
+<button onclick="downloadVideo()">वीडियो रिकॉर्ड और डाउनलोड करें</button>
+<p id="status">वीडियो तैयार करने के लिए अपनी क्लिप चुनें।</p>
+</div>
+
 <script>
-const ideas={
-"घर की सफाई":["घर के फर्श को साफ रखने के 5 तरीके","किचन की सफाई कैसे करें?","बाथरूम साफ रखने के आसान उपाय"],
-"खाना और रेसिपी":["बची हुई रोटी से नई रेसिपी","कम खर्च में स्वादिष्ट नाश्ता","घर पर बाजार जैसा नाश्ता"],
-"गार्डनिंग":["घर में धनिया कैसे उगाएँ?","गमले में फूल कैसे लगाएँ?","पौधों की देखभाल के आसान तरीके"],
-"ब्यूटी और देखभाल":["बालों की सही देखभाल","त्वचा को साफ रखने की आदतें","होंठों की देखभाल कैसे करें?"],
-"कपड़े और सिलाई":["कपड़ों की देखभाल","सुई में धागा आसानी से कैसे डालें?","पुराने कपड़ों का दोबारा उपयोग"],
-"पैसे की बचत":["रसोई का बजट कैसे बनाएँ?","हर दिन थोड़ी बचत कैसे करें?","बिजली का बिल कम करने के तरीके"],
-"गैस और किचन सुरक्षा":["गैस लीक होने पर क्या करें?","गैस पाइप की जाँच क्यों जरूरी है?","किचन में आग से बचाव"],
-"घर की सजावट":["कम खर्च में घर सजाएँ","पुरानी बोतल से सुंदर सजावट","छोटे घर को सुंदर कैसे बनाएँ?"],
-"घरेलू उपाय":["जिद्दी दाग साफ करने के तरीके","किचन की बदबू दूर करने के उपाय","सामान व्यवस्थित रखने के तरीके"],
-"परिवार की जानकारी":["घर का काम आसान कैसे करें?","बच्चों में अच्छी आदतें","परिवार के साथ समय बिताने के तरीके"]
-};
-function generate(){
-let cat=document.getElementById("category").value;
-let list=ideas[cat];
-let topic=list[Math.floor(Math.random()*list.length)];
-let script="🎬 वीडियो टॉपिक: "+topic+
-"\n\n🎤 बोलने का तरीका:\nनमस्कार दोस्तों! HP with praphul में आपका स्वागत है। आज हम जानेंगे "+topic+
-"\n\nआइए जानते हैं इसके आसान तरीके। इस जानकारी को अपने परिवार के साथ भी शेयर करें।\n\nवीडियो पसंद आए तो लाइक और चैनल सब्सक्राइब जरूर करें। धन्यवाद!\n\n#HPwithpraphul #GharKiJankari #HindiTips";
-document.getElementById("result").innerText=script;
+function makeScript(){
+let t=document.getElementById("topic").value;
+if(!t){alert("पहले टॉपिक लिखें");return;}
+document.getElementById("script").value=
+"नमस्कार दोस्तों! HP with praphul में आपका स्वागत है। आज हम जानेंगे "+t+
+"। आइए जानते हैं इसके आसान और उपयोगी तरीके। वीडियो पसंद आए तो चैनल सब्सक्राइब जरूर करें। धन्यवाद!";
 }
-function copyText(){
-let t=document.getElementById("result").innerText;
-if(navigator.clipboard){
-navigator.clipboard.writeText(t).then(()=>alert("कॉपी हो गया!"));
-}else{alert("टेक्स्ट को दबाकर कॉपी करें।")}
+
+function speak(){
+let text=document.getElementById("script").value;
+if(!text){alert("पहले स्क्रिप्ट लिखें");return;}
+let u=new SpeechSynthesisUtterance(text);
+u.lang="hi-IN";
+u.rate=0.9;
+let voices=speechSynthesis.getVoices();
+let hindi=voices.find(v=>v.lang==="hi-IN");
+if(hindi)u.voice=hindi;
+speechSynthesis.speak(u);
+}
+
+function previewVideo(){
+let f=document.getElementById("media").files[0];
+if(!f){alert("पहले फोटो या वीडियो चुनें");return;}
+let v=document.getElementById("preview");
+v.src=URL.createObjectURL(f);
+v.load();
+}
+
+function downloadVideo(){
+let f=document.getElementById("media").files[0];
+if(!f){alert("पहले वीडियो क्लिप चुनें");return;}
+alert("आपकी क्लिप चुनी गई है। वीडियो एडिटिंग और आवाज मिलाने की सुविधा अगले चरण में जोड़ेंगे।");
 }
 </script>
 </body>
